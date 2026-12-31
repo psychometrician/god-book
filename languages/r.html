@@ -1,0 +1,2975 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>62&nbsp; Writing it in R – god: A Grammar of Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../languages/python.html" rel="next">
+<link href="../languages/three-spellings.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf0bd1b033a2384d85752359b9c3d80b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0e6ebf75506032341dc52a08e2d769df.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf0bd1b033a2384d85752359b9c3d80b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b41d65fab877b428f1da87885460221f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-0421da3250965b78ce2ca4fd8caba68e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-b41d65fab877b428f1da87885460221f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/languages.html">The three languages</a></li><li class="breadcrumb-item"><a href="../languages/r.html"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Writing it in R</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../"><code>god</code>: A Grammar of Data <span class="book-version">0.3.0</span></a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/psychometrician/god" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/why-god-exists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why <code>god</code> exists</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/six-verbs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">The six verbs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: The six verbs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/first-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Your first sentence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/parts-of-a-sentence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The parts of a sentence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/all-of-it-at-once.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">All of it at once</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-first-look.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A first look</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/choosing-columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Picking columns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/renaming-columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Renaming columns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sorting-and-taking.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sorting and taking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/keeping-rows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Keeping rows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/combining-conditions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Combining conditions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/one-answer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">One answer from many rows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summarizing-by-group.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Summarizing by group</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/the-first-of-each-group.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The first of each group</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/adding-a-column.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Adding a column</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dropping-repeats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Dropping repeats</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/words-that-repeat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The words that repeat</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/your-own-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Your own data</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Your own data">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-file-on-your-computer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">A file on your computer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/the-table-you-already-have.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">The table you already have</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tables-in-databricks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Tables in Databricks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tables-in-postgresql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Tables in PostgreSQL</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tables-in-sql-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Tables in SQL Server</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tables-in-mysql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Tables in MySQL</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tables-in-sqlite-or-duckdb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Tables in SQLite or DuckDB</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/sentences.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">From words to sentences</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: From words to sentences">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/choose-then-summarize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Choose, then summarize</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/calculate-then-summarize.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Calculate, then summarize</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/summarize-then-ask-again.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Summarize, then ask again</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/from-a-question-to-a-sentence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">From a question to a sentence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/practice.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Practice</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">What goes in a column</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: What goes in a column">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/tidying-text.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Tidying text</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/converting-kinds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Converting kinds</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Numbers</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Dates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/one-way-or-another.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">One way or another</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/missing-values.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Missing values</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/more-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">More than one table</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: More than one table">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/another-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Another table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/has-a-partner.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Has a partner</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/adding-rows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Adding rows</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/shape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Changing a table's shape</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Changing a table's shape">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/columns-into-rows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Columns into rows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/rows-into-columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Rows into columns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/rows-that-are-not-there.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">The rows that are not there</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/along-the-rows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Looking along the rows</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Looking along the rows">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/each-row-and-its-group.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Each row and its group</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/each-row-a-place.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Each row a place</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/the-total-so-far.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">The total so far</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/choosing-columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Picking columns without naming them</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true" aria-label="Toggle section: Picking columns without naming them">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/shape-of-a-name.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">The shape of a name</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/what-a-column-holds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">What a column holds</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/one-value-per-column.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">One value per column</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/cookbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Recipes, by the question</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true" aria-label="Toggle section: Recipes, by the question">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/how-much.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">How much is there?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/which-rows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Which rows do you want?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/comparing-groups.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">How do the groups compare?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/over-time.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">How did it change over time?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/two-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">What does the other table know?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Is the table clean enough to use?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cookbook/for-a-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">How do you shape a table for a report?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/how-it-works.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">How god works</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true" aria-label="Toggle section: How god works">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/nothing-runs-yet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Nothing runs until you ask</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/what-it-wrote.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">What it wrote</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/somewhere-else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">55</span>&nbsp; <span class="chapter-title">Somewhere else</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/what-it-does.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">56</span>&nbsp; <span class="chapter-title">What it does to the table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/every-refusal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">57</span>&nbsp; <span class="chapter-title">Where every refusal comes from</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/design-laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">The laws</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sql-and-god.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">59</span>&nbsp; <span class="chapter-title">SQL and <code>god</code>, side by side</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/what-the-cover-says.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">60</span>&nbsp; <span class="chapter-title">What the cover says</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/languages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">The three languages</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true" aria-label="Toggle section: The three languages">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../languages/three-spellings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">61</span>&nbsp; <span class="chapter-title">One sentence, four spellings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../languages/r.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Writing it in R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../languages/python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Writing it in Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../languages/julia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">Writing it in Julia</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/a-whole-question.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">A whole question</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/with-gog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">With <code>gog</code></span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../afterword.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Afterword</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-two-languages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">The three languages, side by side</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-every-word.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Every word in the grammar</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-phrasebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">The same sentence in six dialects</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-the-verb-you-know.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">The verb you know</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">What this grammar does not do</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-where-words-stand.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Where each word can stand</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-where-the-speed-lives.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Where the speed lives</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-the-machine-underneath.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">The machine underneath</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-the-same-task.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">The same task, five ways</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-the-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">The book’s tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/k-how-this-book-is-checked.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">K</span>&nbsp; <span class="chapter-title">How this book is checked</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#the-pipe" id="toc-the-pipe" class="nav-link active" data-scroll-target="#the-pipe"><span class="header-section-number">62.1</span> The pipe</a></li>
+  <li><a href="#columns-as-bare-names" id="toc-columns-as-bare-names" class="nav-link" data-scroll-target="#columns-as-bare-names"><span class="header-section-number">62.2</span> Columns as bare names</a></li>
+  <li><a href="#how-values-are-written" id="toc-how-values-are-written" class="nav-link" data-scroll-target="#how-values-are-written"><span class="header-section-number">62.3</span> How values are written</a></li>
+  <li><a href="#rs-operators-in-the-grammars-words" id="toc-rs-operators-in-the-grammars-words" class="nav-link" data-scroll-target="#rs-operators-in-the-grammars-words"><span class="header-section-number">62.4</span> R’s operators, in the grammar’s words</a></li>
+  <li><a href="#rs-functions-read-or-refused" id="toc-rs-functions-read-or-refused" class="nav-link" data-scroll-target="#rs-functions-read-or-refused"><span class="header-section-number">62.5</span> R’s functions, read or refused</a></li>
+  <li><a href="#what-dplyr-and-tidyr-write-differently" id="toc-what-dplyr-and-tidyr-write-differently" class="nav-link" data-scroll-target="#what-dplyr-and-tidyr-write-differently"><span class="header-section-number">62.6</span> What <code>dplyr</code> and <code>tidyr</code> write differently</a></li>
+  <li><a href="#a-table-that-dplyr-has-grouped" id="toc-a-table-that-dplyr-has-grouped" class="nav-link" data-scroll-target="#a-table-that-dplyr-has-grouped"><span class="header-section-number">62.7</span> A table that <code>dplyr</code> has grouped</a></li>
+  <li><a href="#names-god-shares-with-other-packages" id="toc-names-god-shares-with-other-packages" class="nav-link" data-scroll-target="#names-god-shares-with-other-packages"><span class="header-section-number">62.8</span> Names <code>god</code> shares with other packages</a></li>
+  <li><a href="#where-the-table-comes-from" id="toc-where-the-table-comes-from" class="nav-link" data-scroll-target="#where-the-table-comes-from"><span class="header-section-number">62.9</span> Where the table comes from</a></li>
+  <li><a href="#times-and-time-zones" id="toc-times-and-time-zones" class="nav-link" data-scroll-target="#times-and-time-zones"><span class="header-section-number">62.10</span> Times and time zones</a></li>
+  <li><a href="#refusals-and-notes" id="toc-refusals-and-notes" class="nav-link" data-scroll-target="#refusals-and-notes"><span class="header-section-number">62.11</span> Refusals and notes</a></li>
+  <li><a href="#seeing-the-sentence-god-wrote" id="toc-seeing-the-sentence-god-wrote" class="nav-link" data-scroll-target="#seeing-the-sentence-god-wrote"><span class="header-section-number">62.12</span> Seeing the sentence <code>god</code> wrote</a></li>
+  <li><a href="#installing-god-and-checking-the-version" id="toc-installing-god-and-checking-the-version" class="nav-link" data-scroll-target="#installing-god-and-checking-the-version"><span class="header-section-number">62.13</span> Installing <code>god</code> and checking the version</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/psychometrician/god/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/languages.html">The three languages</a></li><li class="breadcrumb-item"><a href="../languages/r.html"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Writing it in R</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Writing it in R</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>What belongs to R rather than to the grammar? A sentence of <code>god</code> is the same sentence in R, in Python and in Julia. The parts that differ belong to the <strong>host language</strong>, the language you type the sentence in. This chapter collects R’s part in one place. It covers the pipe, a column written as a bare name, and how R’s values, operators and functions are read. Then it covers the names <code>god</code> shares with other packages, and where a table comes from. Last come refusals, the sentence <code>god</code> wrote, and installing the package.</p>
+<p>Every example here is R alone, so this page has no tabs. The chapters <a href="../languages/python.html">Writing it in Python</a> and <a href="../languages/julia.html">Writing it in Julia</a> follow the same order, so you can read them side by side. Each has one extra section, on what the language decides before <code>god</code> sees it, and the one on Julia has the section on shared names earlier.</p>
+<section id="the-pipe" class="level2" data-number="62.1">
+<h2 data-number="62.1" class="anchored" data-anchor-id="the-pipe"><span class="header-section-number">62.1</span> The pipe</h2>
+<p><code>|&gt;</code> is R’s own pipe, part of the language since R 4.1, and it is the pipe this book writes. It hands the value on its left to the call on its right, as that call’s first argument. R does this rewriting while it reads your code, before anything runs. The table here is <code>sales</code>:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption><code>sales</code>: first 5 of 15 rows</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2025-11-03</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-11-17</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025-12-05</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-12-22</td>
+<td style="text-align: left;">North</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-01-09</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>quote</code> shows the call R builds:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quote</span>(sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>take(keep(sales, region == "West"), 2)</code></pre>
+</div>
+</div>
+<p>So each verb receives what the step before it returned. The first verb receives your table. Every later one receives a <strong>pipeline</strong>, which is another word for a sentence. It holds the steps written so far, as a plan and not as a table. A pipeline runs only when you ask for its answer (the <a href="../chapters/nothing-runs-yet.html">Nothing runs until you ask</a> chapter).</p>
+<p>A pipeline over several lines ends every line but the last with <code>|&gt;</code>. R treats a line that is complete on its own as finished. A <code>|&gt;</code> at the start of the next line is therefore a syntax error rather than a continuation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">takings =</span> <span class="fu">total</span>(revenue), <span class="at">by =</span> product) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sort</span>(takings, <span class="at">desc =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">takings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">275</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sprocket</td>
+<td style="text-align: right;">90</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The pipe hands what is on its left to the call on its right. So <code>sales |&gt; take(2) |&gt; collect()</code> and <code>collect(sales |&gt; take(2))</code> are the same call in R. This book writes the second, because Python writes it too.</p>
+<p>A pipeline can be saved in a name, and <code>show_as</code> can then write it out:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>piped <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>piped</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2025-11-03</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-12-05</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">75</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(piped, <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sales
+  then keep where ([region] is "West")
+  then take 2</code></pre>
+</div>
+</div>
+<p><code>show_as</code> with <code>"god"</code> shows the <strong>text form</strong>, the grammar’s own spelling of the sentence, with <code>then</code> between steps and every column in square brackets. The pipe hands the first verb the name you wrote, so the sentence begins with <code>sales</code>. When a step that is not <code>god</code>’s comes first, such as <code>subset</code>, the rows are no longer your table’s, and the sentence begins with <code>table</code> instead.</p>
+<p>Two everyday functions need the table itself. <code>View()</code> in RStudio would open the plan, and readr’s <code>write_csv</code> takes only a data frame. Put <code>collect</code> in between: <code>View(collect(piped))</code>.</p>
+</section>
+<section id="columns-as-bare-names" class="level2" data-number="62.2">
+<h2 data-number="62.2" class="anchored" data-anchor-id="columns-as-bare-names"><span class="header-section-number">62.2</span> Columns as bare names</h2>
+<p>Inside a verb, a bare name is a column. R hands a verb the expression you wrote before it evaluates anything, so <code>region</code> arrives as a name, and <code>god</code> looks it up among the table’s columns. Python evaluates every argument first, which is why Python writes <code>col.region</code> where R writes <code>region</code>.</p>
+<p>A name the table does not have is the value your session holds. Here <code>limit</code> is a number in the session, and the sentence that runs holds the number:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>limit <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>kept <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(revenue <span class="sc">&gt;</span> limit)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(kept, <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sales
+  then keep where ([revenue] &gt; 150)</code></pre>
+</div>
+</div>
+<p>A piece of a list or of a vector is read the same way, so a set of limits can stay in one place:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>limits <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">low =</span> <span class="dv">120</span>, <span class="at">high =</span> <span class="dv">250</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(revenue <span class="sc">&gt;</span> limits<span class="sc">$</span>low <span class="sc">&amp;</span> revenue <span class="sc">&lt;</span> limits<span class="sc">$</span>high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2025-12-22</td>
+<td style="text-align: left;">North</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-01-09</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-03-03</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-05-06</td>
+<td style="text-align: left;">North</td>
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-06-19</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Sprocket</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-10-02</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>A <code>Date</code> is written into the sentence as <code>to_date("2026-01-15")</code>. A <code>POSIXct</code> is written in UTC, as <code>to_datetime("2026-01-15 14:30:00Z")</code>, where the <code>Z</code> stands for UTC. A value that is missing is written as <code>missing</code>.</p>
+<p>The table comes first. A name the table has is always its column, even when your session holds a value by the same name, so give your value a name that no column has. A column that an earlier step dropped is not looked for in the session either. It is refused, so a leftover value cannot stand in for it.</p>
+<p>A function’s own argument is a name in your session too, so a pipeline can go inside a function:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>above <span class="ot">&lt;-</span> <span class="cf">function</span>(amount) sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(revenue <span class="sc">&gt;</span> amount)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">above</span>(<span class="dv">250</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2026-01-26</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">200</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p><code>god</code> reads a name and never runs a function of yours. <code>Sys.Date()</code> inside a sentence is refused, and the message says to keep its answer in a name first:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">collect</span>(sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(date <span class="sc">&gt;</span> <span class="fu">Sys.Date</span>()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: there is no function called `Sys.Date`. god runs no function of R's in a pipeline, so let R answer `Sys.Date()` first and use the name: answer &lt;- Sys.Date(), then `keep(date &gt; answer)`
+  |
+2 |   then keep where ([date] &gt; Sys.Date())
+  |                             ^^^^^^^^^^</code></pre>
+</div>
+</div>
+<p>rlang’s <code>!!</code>, which <code>dplyr</code> uses to bring a value in, is refused too, because the bare name does the same work:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(revenue <span class="sc">&gt;</span> <span class="sc">!!</span>limit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! `!!limit` is rlang's way to put a value into an expression, and god reads `!` as `not`, so this reads as `not not limit`. A bare name does it here, so write `limit` with no `!!`</code></pre>
+</div>
+</div>
+<p>A value that holds the <em>name</em> of a column is a different thing. <code>pick</code>, <code>sort</code> and <code>by</code> take columns, so a name there is a column and nothing else. R’s own <code>bquote</code> puts the held name into the pipeline as you build it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>chosen <span class="ot">&lt;-</span> <span class="st">"revenue"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">eval</span>(<span class="fu">bquote</span>(sales <span class="sc">|&gt;</span> <span class="fu">sort</span>(.(<span class="fu">as.name</span>(chosen))) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2026-04-11</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-09-15</td>
+<td style="text-align: left;">East</td>
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>A name that R cannot write bare goes in backticks, which is R’s own spelling for such a name. R removes the backticks before <code>god</code> sees the name. The <code>orders</code> table has a column called <code>order date</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>orders <span class="ot">&lt;-</span> <span class="fu">god_table</span>(<span class="st">"orders"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>orders <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="st">`</span><span class="at">order date</span><span class="st">`</span> <span class="sc">&gt;</span> <span class="st">"2026-01-03"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">order date</th>
+<th style="text-align: right;">total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2026-01-05</td>
+<td style="text-align: right;">90</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>In the text form, a name with a space inside it needs no quotes, as in <code>[order date]</code>. A name with a comma needs double quotes inside the bracket, because a bracket reads a comma as the start of the next name. A name that starts or ends with a space needs them too. In R you write such a name in backticks as usual, and <code>god</code> adds the quotes the text form needs:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(orders <span class="sc">|&gt;</span> <span class="fu">add</span>(<span class="st">`</span><span class="at">total, with tax</span><span class="st">`</span> <span class="ot">=</span> total <span class="sc">*</span> <span class="fl">1.2</span>), <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>orders
+  then add ["total, with tax"] as ([total] * 1.2)</code></pre>
+</div>
+</div>
+<p>A double quote is the one character a quoted name cannot hold. If a column’s name needs the quotes and also holds a double quote, rename it in R before the pipeline.</p>
+</section>
+<section id="how-values-are-written" class="level2" data-number="62.3">
+<h2 data-number="62.3" class="anchored" data-anchor-id="how-values-are-written"><span class="header-section-number">62.3</span> How values are written</h2>
+<p>R’s values keep their R spelling, and the verbs write each one in the grammar’s word. <code>TRUE</code> and <code>FALSE</code> become <code>yes</code> and <code>no</code>, and <code>NA</code> becomes <code>missing</code>. Text goes in quotes, single or double, and the sentence always writes double. The values <code>is_in</code> looks for become a set, which the sentence writes in braces. <code>show_as</code> shows the sentence without running it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>reviewed <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(<span class="fu">is_in</span>(region, <span class="st">'West'</span>, <span class="st">'East'</span>) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is_missing</span>(cost)) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(<span class="at">large =</span> revenue <span class="sc">&gt;</span> <span class="dv">150</span>, <span class="at">checked =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">size =</span> <span class="fu">when</span>(revenue <span class="sc">&gt;</span> <span class="dv">150</span>, <span class="st">"large"</span>, <span class="at">otherwise =</span> <span class="cn">NA</span>))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(reviewed, <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sales
+  then keep where (([region] is in {"West", "East"}) and ([cost] is not missing))
+  then add [large] as ([revenue] &gt; 150), [checked] as no, [size] as when([revenue] &gt; 150, "large", otherwise missing)</code></pre>
+</div>
+</div>
+<p>A set can also be a name, when your session holds a vector by it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>wanted <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"East"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="fu">is_in</span>(region, wanted)), <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sales
+  then keep where ([region] is in {"West", "East"})</code></pre>
+</div>
+</div>
+<p>A column of another table is not a set of values. <code>is_in(region, other$region)</code> is refused, and the message names <code>matching</code>, which is how the grammar keeps the rows that have a partner in another table.</p>
+</section>
+<section id="rs-operators-in-the-grammars-words" class="level2" data-number="62.4">
+<h2 data-number="62.4" class="anchored" data-anchor-id="rs-operators-in-the-grammars-words"><span class="header-section-number">62.4</span> R’s operators, in the grammar’s words</h2>
+<p>The grammar has one spelling for each idea, and some of R’s operators are not that spelling. You still write R, and the verbs translate as they build the sentence. Each row below was handed to a verb when this page was built, and the right column is what <code>god</code> wrote for it:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">You write</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col"><code>god</code> writes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>region == "West"</code></td>
+<td style="text-align: left;"><code>[region] is "West"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>region != "West"</code></td>
+<td style="text-align: left;"><code>[region] is not "West"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>quantity &gt; 2 &amp; cost &lt; 100</code></td>
+<td style="text-align: left;"><code>([quantity] &gt; 2) and ([cost] &lt; 100)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>region == "West" | cost &lt; 100</code></td>
+<td style="text-align: left;"><code>([region] is "West") or ([cost] &lt; 100)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>!(quantity &gt; 2)</code></td>
+<td style="text-align: left;"><code>not ([quantity] &gt; 2)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>region %in% c("West", "East")</code></td>
+<td style="text-align: left;"><code>[region] is in {"West", "East"}</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>!(region %in% c("West", "East"))</code></td>
+<td style="text-align: left;"><code>[region] is not in {"West", "East"}</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>is.na(cost)</code></td>
+<td style="text-align: left;"><code>[cost] is missing</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>!is.na(cost)</code></td>
+<td style="text-align: left;"><code>[cost] is not missing</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quantity %% 3</code></td>
+<td style="text-align: left;"><code>remainder([quantity], 3)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>quantity %/% 3</code></td>
+<td style="text-align: left;"><code>round_below([quantity] / 3)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quantity^2</code></td>
+<td style="text-align: left;"><code>power([quantity], 2)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>TRUE</code></td>
+<td style="text-align: left;"><code>yes</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>FALSE</code></td>
+<td style="text-align: left;"><code>no</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>NA</code></td>
+<td style="text-align: left;"><code>missing</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>&amp;&amp;</code> and <code>||</code> are read as <code>and</code> and <code>or</code> as well. The verbs put parentheses around each comparison, so the sentence groups the way R grouped. <code>%in%</code> and <code>is.na</code> are read as <code>is_in</code> and <code>is_missing</code>, the words the rest of this book writes, because those two are the same in Python. A <code>!</code> in front of either becomes the grammar’s own <code>is not missing</code> or <code>is not in</code>, which is what a person would write by hand. <code>%%</code> and <code>%/%</code> give R’s own answers, signs included, as the <a href="../chapters/numbers.html">Numbers</a> chapter shows.</p>
+</section>
+<section id="rs-functions-read-or-refused" class="level2" data-number="62.5">
+<h2 data-number="62.5" class="anchored" data-anchor-id="rs-functions-read-or-refused"><span class="header-section-number">62.5</span> R’s functions, read or refused</h2>
+<p>R’s own functions fall into two groups. A few are read as the grammar’s word, the way the operators are, so the call you would write anyway is a call <code>god</code> reads:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(<span class="at">gap =</span> <span class="fu">abs</span>(revenue <span class="sc">-</span> cost), <span class="at">root =</span> <span class="fu">sqrt</span>(quantity),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">lowered =</span> <span class="fu">tolower</span>(product)) <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pick</span>(product, gap, root, lowered) <span class="sc">|&gt;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">take</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">gap</th>
+<th style="text-align: right;">root</th>
+<th style="text-align: left;">lowered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">2.000000</td>
+<td style="text-align: left;">widget</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1.414214</td>
+<td style="text-align: left;">gadget</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">1.732051</td>
+<td style="text-align: left;">doohickey</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The others are refused, and most refusals name the grammar’s word. It also writes your call with that word, with your columns and values in it. <code>ifelse</code> is the one R users most often write:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">collect</span>(sales <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(<span class="at">size =</span> <span class="fu">ifelse</span>(revenue <span class="sc">&gt;</span> <span class="dv">150</span>, <span class="st">"large"</span>, <span class="st">"small"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: there is no function called `ifelse`; the grammar's word for it is `when`: `when(revenue &gt; 150, "large", otherwise = "small")`. If the question cannot be answered because a value is missing, `when` gives the `otherwise` value, and `ifelse` gives a missing one
+  |
+2 |   then add [size] as ifelse([revenue] &gt; 150, "large", "small")
+  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</code></pre>
+</div>
+</div>
+<p>The table below was made the same way as the one above. Each call was run on <code>sales</code> when this page was built. A call that was read shows the word <code>god</code> wrote. A call that was refused shows the word the refusal named.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 49%">
+<col style="width: 26%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">You write</th>
+<th style="text-align: left;"><code>god</code>’s word</th>
+<th style="text-align: left;">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>abs</code></td>
+<td style="text-align: left;"><code>absolute</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sqrt</code></td>
+<td style="text-align: left;"><code>square_root</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>log</code></td>
+<td style="text-align: left;"><code>log</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>startsWith</code></td>
+<td style="text-align: left;"><code>starts</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>endsWith</code></td>
+<td style="text-align: left;"><code>ends</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>grepl</code></td>
+<td style="text-align: left;"><code>contains</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>grepl</code></td>
+<td style="text-align: left;"><code>starts</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tolower</code></td>
+<td style="text-align: left;"><code>lower</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>toupper</code></td>
+<td style="text-align: left;"><code>upper</code></td>
+<td style="text-align: left;">read</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mean</code></td>
+<td style="text-align: left;"><code>average</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sum</code></td>
+<td style="text-align: left;"><code>total</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>n</code></td>
+<td style="text-align: left;"><code>row_count</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>min</code></td>
+<td style="text-align: left;"><code>smallest</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>max</code></td>
+<td style="text-align: left;"><code>largest</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sd</code></td>
+<td style="text-align: left;"><code>standard_deviation</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>n_distinct</code></td>
+<td style="text-align: left;"><code>unique_count</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>round</code></td>
+<td style="text-align: left;"><code>round_to</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>floor</code></td>
+<td style="text-align: left;"><code>round_below</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ceiling</code></td>
+<td style="text-align: left;"><code>round_above</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>log10</code>, <code>log2</code></td>
+<td style="text-align: left;"><code>log</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>nchar</code></td>
+<td style="text-align: left;"><code>characters</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>trimws</code></td>
+<td style="text-align: left;"><code>trim</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>paste</code>, <code>paste0</code></td>
+<td style="text-align: left;"><code>join_text</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>substr</code></td>
+<td style="text-align: left;"><code>characters_from</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>gsub</code>, <code>sub</code></td>
+<td style="text-align: left;"><code>replace_text</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>as.numeric</code></td>
+<td style="text-align: left;"><code>to_number</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>as.character</code></td>
+<td style="text-align: left;"><code>to_text</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>as.Date</code>, <code>ymd</code></td>
+<td style="text-align: left;"><code>to_date</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>as.POSIXct</code></td>
+<td style="text-align: left;"><code>to_datetime</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>quantile</code></td>
+<td style="text-align: left;"><code>percentile</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ifelse</code>, <code>if</code>, <code>if_else</code>, <code>case_when</code></td>
+<td style="text-align: left;"><code>when</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>coalesce</code></td>
+<td style="text-align: left;"><code>first_present</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>lag</code></td>
+<td style="text-align: left;"><code>previous</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>lead</code></td>
+<td style="text-align: left;"><code>following</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cumsum</code></td>
+<td style="text-align: left;"><code>running_total</code></td>
+<td style="text-align: left;">refused, naming it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>grepl</code> reads its pattern as a regular expression, and the grammar’s tests read text as itself. So <code>grepl</code> is read as <code>contains</code> only where the two mean the same: the pattern is plain text, or <code>fixed = TRUE</code> says it is. Any other <code>grepl</code> is refused, and the message names the test the pattern means. The section <a href="../chapters/what-a-column-holds.html#the-tests-read-text-literally">The tests read text literally</a> explains why.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">collect</span>(sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="fu">grepl</span>(<span class="st">"^W"</span>, product)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: `grepl` reads a pattern, and the grammar reads none, so the text is read as itself: `starts_with(product, "W")`
+  |
+2 |   then keep where grepl("^W", [product], no, no, no)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</code></pre>
+</div>
+</div>
+<p><code>round</code> is refused rather than read for a reason of its own. R’s <code>round</code> rounds a half to the even number, and <code>round_to</code> rounds it away from zero, as the <a href="../chapters/numbers.html">Numbers</a> chapter shows.</p>
+<p>The grammar has no word for some functions, such as <code>exp</code>. The message then shows the line that makes the column on the table first, <code>sales$x &lt;- exp(sales$revenue)</code>, and the pipeline uses the new column.</p>
+</section>
+<section id="what-dplyr-and-tidyr-write-differently" class="level2" data-number="62.6">
+<h2 data-number="62.6" class="anchored" data-anchor-id="what-dplyr-and-tidyr-write-differently"><span class="header-section-number">62.6</span> What <code>dplyr</code> and <code>tidyr</code> write differently</h2>
+<p>A step written the way <code>dplyr</code> or <code>tidyr</code> writes it is refused, and the message shows the same step in <code>god</code>’s words, with your own columns in it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> <span class="fu">pick</span>(<span class="sc">-</span>cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: `pick` names the columns to keep, and god's word for every column but these is `all_but`: `pick(all_but(cost))`
+  |
+2 |   then pick -[cost]
+  |        ^^^^^^^^^^^^</code></pre>
+</div>
+</div>
+<p>Arguments are told the same way, all of them at once:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> <span class="fu">widen</span>(<span class="at">names_from =</span> product, <span class="at">values_from =</span> revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! `widen` takes no arguments called `names_from` and `values_from`. In god's words the step is `widen(name = product, value = revenue)`</code></pre>
+</div>
+</div>
+<p>With <code>dplyr</code> loaded too, one of its own verbs can come after a step of <code>god</code>’s. The message has <code>god</code>’s word for it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">profit =</span> revenue <span class="sc">-</span> cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: `mutate` is not one of the verbs. The grammar's word for it is `add`: `add(profit = revenue - cost)`
+  |
+3 |   then mutate [profit] as ([revenue] - [cost])
+  |        ^^^^^^</code></pre>
+</div>
+</div>
+<p><code>god</code> has no word for some of them, such as <code>pull</code> and <code>nest</code>. There the message says to <code>collect</code> first. That gives a data frame, and <code>dplyr</code> can go on with it.</p>
+<p>The appendix <a href="../appendices/d-the-verb-you-know.html">The verb you know</a> puts the two vocabularies side by side, one name to a row.</p>
+</section>
+<section id="a-table-that-dplyr-has-grouped" class="level2" data-number="62.7">
+<h2 data-number="62.7" class="anchored" data-anchor-id="a-table-that-dplyr-has-grouped"><span class="header-section-number">62.7</span> A table that <code>dplyr</code> has grouped</h2>
+<p><code>dplyr</code>’s <code>group_by()</code> puts the groups on the table, and the steps after it use them. In <code>god</code>, a step names its own groups with <code>by</code>, and it does not use the ones on the table. A note tells you so, and shows the step with its <code>by</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>by_region <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">group_by</span>(sales, region)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>by_region <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">revenue =</span> <span class="fu">total</span>(revenue))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>assumption: the table is grouped by `region`, and god does not use that grouping, so `summarize` works on the whole table. Name the groups in the step itself: `summarize(revenue = total(revenue), by = region)`
+  |
+2 |   then summarize [revenue] as total([revenue])
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2060</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>That is one total for the whole table. The step in the note gives one for each region:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>by_region <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">revenue =</span> <span class="fu">total</span>(revenue), <span class="at">by =</span> region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">region</th>
+<th style="text-align: right;">revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">East</td>
+<td style="text-align: right;">730</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">North</td>
+<td style="text-align: right;">545</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">West</td>
+<td style="text-align: right;">785</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>There is no note where the groups make no difference, as in <code>keep(revenue &gt; 100)</code>.</p>
+</section>
+<section id="names-god-shares-with-other-packages" class="level2" data-number="62.8">
+<h2 data-number="62.8" class="anchored" data-anchor-id="names-god-shares-with-other-packages"><span class="header-section-number">62.8</span> Names <code>god</code> shares with other packages</h2>
+<p>Attaching <code>god</code> masks R’s <code>sort</code> for the rest of your session. Writing <code>god::</code> before every verb would cost more than a clear message on the few calls that fail. So the message says what <code>god</code>’s <code>sort</code> does and how to call R’s own:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! god's `sort` orders the rows of a table, and `c(3, 1, 2)` is not a table.
+  For R's own, write `base::sort(c(3, 1, 2))`.</code></pre>
+</div>
+</div>
+<p>Other packages keep R’s <code>sort</code>. R looks up a name used inside a package in that package’s namespace, its imports and base R, all before the search path where <code>god</code> is attached. A function that calls <code>sort</code> in its own body still reaches R’s, and <code>median</code> and <code>quantile</code> both do:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">median</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>)), <span class="fu">quantile</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>, <span class="fl">0.5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    50% 
+  2   5 </code></pre>
+</div>
+</div>
+<p>So the cost is your own calls to <code>sort</code>, at the console or in a script, and <code>base::sort</code> is always there. <code>sort</code> is the only function that <code>god</code> takes from the packages R starts with. A variable of your own with the name of a word, as in <code>total &lt;- 5</code>, does no harm, because R looks for a function where you call one.</p>
+<p>The opposite case is more common. Some of <code>god</code>’s names are also names in other packages, and a package attached after <code>god</code> masks <code>god</code>’s verb of that name. <strong>So load <code>god</code> last</strong>, as in <code>library(tidyverse)</code> and then <code>library(god)</code>. Every sentence in this book then runs as it is written. When you want the other package’s function, write its package in front, as in <code>dplyr::summarize</code> or <code>purrr::keep</code>.</p>
+<p>The rest of this section says what happens in the other order. This function lists the names <code>god</code> shares with a package. It calls <code>base::sort</code>, because attaching <code>god</code> masked <code>sort</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>shared <span class="ot">&lt;-</span> <span class="cf">function</span>(package) {</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  base<span class="sc">::</span><span class="fu">sort</span>(<span class="fu">intersect</span>(<span class="fu">getNamespaceExports</span>(<span class="st">"god"</span>),</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">getNamespaceExports</span>(package)))</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">shared</span>(<span class="st">"dplyr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "collect"   "pick"      "rename"    "summarize"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shared</span>(<span class="st">"purrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "keep"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shared</span>(<span class="st">"magrittr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "add"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shared</span>(<span class="st">"gog"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>character(0)</code></pre>
+</div>
+</div>
+<p><code>dplyr</code>’s <code>collect</code>, <code>rename</code> and <code>summarize</code> cause no conflict after another verb of <code>god</code>’s. They are generics in <code>dplyr</code>, and <code>god</code> defines a method of each for a pipeline. So this sentence runs whichever package you attached last:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">takings =</span> <span class="fu">total</span>(revenue), <span class="at">by =</span> product)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">takings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gadget</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sprocket</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">275</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>That call went to <code>dplyr</code>’s <code>summarize</code>, which passed the pipeline to <code>god</code>’s method. As the first step, the same call is <code>dplyr</code>’s own. The table is still a plain data frame there, so <code>dplyr</code> reads the line itself and says that it could not find the function <code>total</code>. With <code>god</code> loaded last, <code>summarize</code> is <code>god</code>’s in both places.</p>
+<p>Most other verbs of <code>dplyr</code> and <code>tidyr</code> have a method too. It runs nothing. Its message has <code>god</code>’s word for the step, and your own line with that word in it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">profit =</span> revenue <span class="sc">-</span> cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! 
+illegal: `mutate` is not one of the verbs. The grammar's word for it is `add`: `add(profit = revenue - cost)`
+  |
+3 |   then mutate [profit] as ([revenue] - [cost])
+  |        ^^^^^^</code></pre>
+</div>
+</div>
+<p><code>group_by</code> is a step of its own in <code>dplyr</code>. In <code>god</code> the groups are part of the step that uses them, so the message shows the two steps as one:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(product) <span class="sc">|&gt;</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">takings =</span> <span class="fu">sum</span>(revenue))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! `group_by` is not one of the verbs. The groups go at the end of the step that works on them. There is no function called `sum`; the grammar's word for it is `total`: `total(revenue)`. The whole of it: `summarize(takings = total(revenue), by = product)`</code></pre>
+</div>
+</div>
+<p>Some of <code>dplyr</code>’s verbs need the finished table, and <code>god</code> has no step for them. <code>pull</code> is one, which takes a single column out. Run the sentence with <code>collect</code> first:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>() <span class="sc">|&gt;</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">pull</span>(revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100 120 300  50  90 125</code></pre>
+</div>
+</div>
+<p><code>pick</code> is different. <code>dplyr</code>’s <code>pick</code> is not a generic, so <code>god</code> cannot add a method to it. <code>dplyr</code>’s own message is what you see:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">pick</span>(region, revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `dplyr::pick()`:
+! Must only be used inside data-masking verbs like `mutate()`,
+  `filter()`, and `group_by()`.</code></pre>
+</div>
+</div>
+<p>Write <code>god::pick</code> when both packages are attached:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span> god<span class="sc">::</span><span class="fu">pick</span>(region, revenue) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">region</th>
+<th style="text-align: right;">revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">West</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">East</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>purrr’s <code>keep</code> and magrittr’s <code>add</code> are the same case. Neither is a generic, so attaching purrr or magrittr after <code>god</code> masks <code>god</code>’s verb. The error then comes from R, which looks for your column in your session and does not find it, so it says nothing about <code>god</code>. magrittr’s <code>add</code> is R’s <code>+</code>, so when magrittr is attached after <code>god</code>, <code>god</code> says what happened at that moment, beside R’s own note about the masked name. The repair is the same: write <code>god::keep</code> and <code>god::add</code>.</p>
+<p><code>gog</code>, the sibling package for drawing plots, shares no name with <code>god</code> in R, so the two attach together in either order. The <a href="../chapters/with-gog.html">With <code>gog</code></a> chapter uses both.</p>
+</section>
+<section id="where-the-table-comes-from" class="level2" data-number="62.9">
+<h2 data-number="62.9" class="anchored" data-anchor-id="where-the-table-comes-from"><span class="header-section-number">62.9</span> Where the table comes from</h2>
+<p>A verb takes any data frame you hold. A tibble or a <code>data.table</code> works as well as a <code>data.frame</code>, and <code>collect</code> returns a plain <code>data.frame</code>, whatever kind went in:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>held <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(sales)</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(held)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "tbl_df"     "tbl"        "data.frame"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(<span class="fu">collect</span>(held <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+</div>
+<p><code>as.data.frame</code> gives the same table as <code>collect</code>, for code that already calls it.</p>
+<p>A table from the <code>arrow</code> package works too, such as one that <code>arrow::read_parquet</code> makes with <code>as_data_frame = FALSE</code>. A Dataset, which <code>arrow::open_dataset</code> makes, describes a table whose rows are not read yet. <code>god</code> refuses it, and the message names the function that reads it, <code>dplyr::collect</code>.</p>
+<p>Row names are not a column, so the answer does not have them. Where they say something that no column does, as the names of the cars in <code>mtcars</code> do, a note tells you so and shows the line that makes them a column.</p>
+<p>A factor is read as the text it holds. The grammar sorts text by its letters, on every engine, so a factor’s levels do not decide the order. Here the levels put West first, and the groups still come in the order of their names:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>leveled <span class="ot">&lt;-</span> sales</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>leveled<span class="sc">$</span>region <span class="ot">&lt;-</span> <span class="fu">factor</span>(sales<span class="sc">$</span>region,</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"West"</span>, <span class="st">"North"</span>, <span class="st">"East"</span>))</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>leveled <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">orders =</span> <span class="fu">row_count</span>(), <span class="at">by =</span> region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">region</th>
+<th style="text-align: right;">orders</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">East</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">North</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">West</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>An order of your own goes in a column the <code>sort</code> can read, such as a number for each level.</p>
+<p>The levels are not lost. A factor that a pipeline only carries comes back as a factor with the same levels, so a plot still puts West first. A column that a step makes or changes comes back as text:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>answer <span class="ot">&lt;-</span> leveled <span class="sc">|&gt;</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">keep</span>(revenue <span class="sc">&gt;</span> <span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(<span class="at">place =</span> <span class="fu">upper</span>(region)) <span class="sc">|&gt;</span></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>()</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(answer<span class="sc">$</span>region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "West"  "North" "East" </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(answer<span class="sc">$</span>place)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p><code>data.table::fread</code> reads large whole numbers as bit64’s <code>integer64</code>. <code>god</code> reads such a column as the numbers it holds:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>counted <span class="ot">&lt;-</span> sales</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>counted<span class="sc">$</span>id <span class="ot">&lt;-</span> bit64<span class="sc">::</span><span class="fu">as.integer64</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(sales)))</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>counted <span class="sc">|&gt;</span> <span class="fu">keep</span>(id <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">pick</span>(id, region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">region</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">East</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>An R number is exact for a whole number up to 9007199254740991, above or below zero, and the column comes back as R numbers when they hold it exactly. A column with a larger whole number comes back as <code>integer64</code>, so no value is rounded:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>counted<span class="sc">$</span>id[<span class="dv">2</span>] <span class="ot">&lt;-</span> bit64<span class="sc">::</span><span class="fu">as.integer64</span>(<span class="st">"9007199254740993"</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>counted <span class="sc">|&gt;</span> <span class="fu">keep</span>(id <span class="sc">&gt;</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span> <span class="fu">pick</span>(id, region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">region</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">9007199254740993</td>
+<td style="text-align: left;">East</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The sentence names a table by the name you wrote at the start of the pipeline. A dot has a meaning of its own in the grammar: it joins the parts of a table’s name in a database, as in <code>shop.orders</code>. So a table held in <code>my.data</code> is written <code>my_data</code>. When the start is an expression rather than a name, such as a call to <code>subset</code>, the sentence writes <code>table</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>my.data <span class="ot">&lt;-</span> sales</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(my.data <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">3</span>), <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>my_data
+  then take 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(<span class="fu">subset</span>(sales, quantity <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">3</span>), <span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>table
+  then take 3</code></pre>
+</div>
+</div>
+<p>A table in a database is opened by its name, as in <code>god_table("shop.orders")</code>, once <code>use_engine</code> has been given a <code>DBI</code> connection to DuckDB, Spark or Databricks. The sentence does not change. The part <a href="../parts/your-own-data.html">Your own data</a> shows how to connect to each kind of database, and the <a href="../chapters/somewhere-else.html">Somewhere else</a> chapter shows what happens there.</p>
+</section>
+<section id="times-and-time-zones" class="level2" data-number="62.10">
+<h2 data-number="62.10" class="anchored" data-anchor-id="times-and-time-zones"><span class="header-section-number">62.10</span> Times and time zones</h2>
+<p>R keeps a date and its time of day in a <code>POSIXct</code>, which always has a time zone. It is your computer’s own, unless you name another. <code>god</code> reads a time in UTC, the world’s standard time, and gives it back in UTC. So the hour of 08:30 in New York is 13, and a note tells you so:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>visits<span class="sc">$</span>arrived <span class="ot">&lt;-</span> <span class="fu">as.POSIXct</span>(</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"2026-01-15 08:30"</span>, <span class="st">"2026-01-15 19:45"</span>),</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">tz =</span> <span class="st">"America/New_York"</span>)</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">|&gt;</span> <span class="fu">add</span>(<span class="at">h =</span> <span class="fu">hour</span>(arrived))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>assumption: `arrived` is kept in the time zone America/New_York, and god reads a time in UTC, so `hour(arrived)` is worked out in UTC. To read the clock that `arrived` shows, take its zone away first: visits$arrived &lt;- as.POSIXct(as.POSIXlt(visits$arrived), tz = "UTC")
+  |
+2 |   then add [h] as hour([arrived])
+  |                   ^^^^^^^^^^^^^^^</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">arrived</th>
+<th style="text-align: right;">h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2026-01-15 13:30:00</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2026-01-16 00:45:00</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The second visit was in the evening of January 15, and in UTC it is January 16 already. So <code>day</code> and <code>to_date</code> give the note too.</p>
+<p>The note ends with the line that takes the time zone away. After that line, <code>god</code> reads the clock that your table shows:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>visits<span class="sc">$</span>arrived <span class="ot">&lt;-</span> <span class="fu">as.POSIXct</span>(<span class="fu">as.POSIXlt</span>(visits<span class="sc">$</span>arrived), <span class="at">tz =</span> <span class="st">"UTC"</span>)</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>visits <span class="sc">|&gt;</span> <span class="fu">add</span>(<span class="at">h =</span> <span class="fu">hour</span>(arrived))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">arrived</th>
+<th style="text-align: right;">h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">2026-01-15 08:30:00</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2026-01-15 19:45:00</td>
+<td style="text-align: right;">19</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>There is no note where the clock makes no difference, as in <code>sort(arrived)</code> or in <code>largest(arrived)</code>. A <code>POSIXct</code> that you compare the column with needs no line either, because both are moved to UTC.</p>
+</section>
+<section id="refusals-and-notes" class="level2" data-number="62.11">
+<h2 data-number="62.11" class="anchored" data-anchor-id="refusals-and-notes"><span class="header-section-number">62.11</span> Refusals and notes</h2>
+<p>A refusal is an ordinary R error. Building a pipeline does not check the sentence. The error arrives when you ask for the answer, by printing the pipeline or handing it to <code>collect</code>. The engine checks the whole sentence before it writes any query, so nothing has run when the error arrives. A few mistakes stop the verb itself, earlier, because the verb cannot read what you wrote. The other table’s column in <code>is_in</code> above was one.</p>
+<p>R’s <code>tryCatch</code> catches a refusal with <code>error =</code>, as it catches any other error. The error object R hands to the handler is called a <strong>condition</strong>, and a refusal’s condition carries the class <code>god_error</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>refusal <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>(sales <span class="sc">|&gt;</span> <span class="fu">add</span>(<span class="at">r =</span> <span class="fu">round</span>(revenue, <span class="dv">1</span>))),</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">error =</span> <span class="cf">function</span>(condition) condition</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(refusal)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "god_error" "error"     "condition"</code></pre>
+</div>
+</div>
+<p>So a handler written with <code>god_error =</code> in place of <code>error =</code> catches a refusal and lets any other error through. The message is the whole refusal, with a caret (<code>^</code>) under the part that was refused:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">conditionMessage</span>(refusal))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+illegal: there is no function called `round`; the grammar's word for it is `round_to`: `round_to(revenue, 1)`. It rounds a half away from zero, 2.5 to 3, and `round` rounds it to the even number, 2
+  |
+2 |   then add [r] as round([revenue], 1)
+  |                   ^^^^^^^^^^^^^^^^^^^</code></pre>
+</div>
+</div>
+<p>The example after the colon, <code>round_to(revenue, 1)</code>, is written in R, because the pipeline was. The lines under the message show the sentence the verbs built, in the text form, and the caret points into that sentence. A pipeline written in the text form and handed to <code>run</code> is answered in the text form.</p>
+<p>A note is not a refusal. Where the grammar decided something you did not say, it tells you in an R message, and the answer still arrives. Take <code>marks</code>, with one row for each mark of a student:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption><code>marks</code>: all 4 rows</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">student</th>
+<th style="text-align: left;">question</th>
+<th style="text-align: right;">mark</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ann</td>
+<td style="text-align: left;">q1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ann</td>
+<td style="text-align: left;">q2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bob</td>
+<td style="text-align: left;">q1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bob</td>
+<td style="text-align: left;">q2</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><code>suppressMessages</code> hides the note, as it hides any other message:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>marks <span class="sc">|&gt;</span> <span class="fu">widen</span>(<span class="at">name =</span> question, <span class="at">value =</span> mark)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>assumption: `by` was not given, so the rows that go together are the ones agreeing on every other column: student. If you meant something else, write it: `widen(name = question, value = mark, by = student)`
+  |
+2 |   then widen name [question], value [mark]
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">student</th>
+<th style="text-align: right;">q1</th>
+<th style="text-align: right;">q2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ann</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bob</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The <a href="../chapters/every-refusal.html">Where every refusal comes from</a> chapter shows what the engine refuses and why.</p>
+</section>
+<section id="seeing-the-sentence-god-wrote" class="level2" data-number="62.12">
+<h2 data-number="62.12" class="anchored" data-anchor-id="seeing-the-sentence-god-wrote"><span class="header-section-number">62.12</span> Seeing the sentence <code>god</code> wrote</h2>
+<p>Every section above used <code>show_as</code> with <code>"god"</code>, which gives the text form. The same function writes a pipeline as code for another tool, such as <code>"sql"</code> or <code>"dplyr"</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>answer <span class="ot">&lt;-</span> sales <span class="sc">|&gt;</span> <span class="fu">keep</span>(region <span class="sc">==</span> <span class="st">"West"</span>) <span class="sc">|&gt;</span> <span class="fu">take</span>(<span class="dv">2</span>)</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="fu">show_as</span>(answer, <span class="st">"dplyr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sales |&gt;
+  filter((region == "West")) |&gt;
+  head(2)</code></pre>
+</div>
+</div>
+<p>The text form is a sentence, and <code>run</code> runs it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>sentence <span class="ot">&lt;-</span> <span class="fu">show_as</span>(answer, <span class="st">"god"</span>)</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run</span>(sentence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">region</th>
+<th style="text-align: left;">product</th>
+<th style="text-align: right;">quantity</th>
+<th style="text-align: right;">revenue</th>
+<th style="text-align: right;">cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2025-11-03</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Widget</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-12-05</td>
+<td style="text-align: left;">West</td>
+<td style="text-align: left;">Doohickey</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">75</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p><code>show_as</code> returns the code as text, as it does in Python. A line that ends in <code>show_as(...)</code> shows the code. Saving it in a name, as the first line above does, shows nothing. Inside a function or a loop, <code>print</code> shows it. The <a href="../chapters/what-it-wrote.html">What it wrote</a> chapter shows every language <code>god</code> writes.</p>
+<p><code>show_as</code> checks the sentence first, so it stops at one the engine refuses. R’s own <code>format</code> does not check. <code>cat(format(answer))</code> shows what the verbs wrote even then, which helps when you want to see what a verb made of your R.</p>
+</section>
+<section id="installing-god-and-checking-the-version" class="level2" data-number="62.13">
+<h2 data-number="62.13" class="anchored" data-anchor-id="installing-god-and-checking-the-version"><span class="header-section-number">62.13</span> Installing <code>god</code> and checking the version</h2>
+<p><code>god</code> needs R 4.2 or newer. This installs it on Windows and macOS:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"god"</span>,</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="st">"https://psychometrician.r-universe.dev"</span>,</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">"https://packagemanager.posit.co/cran/latest"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Keep both addresses: the first has <code>god</code>, and the second has <code>DBI</code> and <code>duckdb</code>, which <code>god</code> needs.</p>
+<p>With R 4.4 or older, install the tools for your system first, and start R again. <code>R.version.string</code> shows which R you have, and the tools are in the list below. R then asks “Do you want to attempt to install these from sources?”, and the answer is yes. Without the tools, R says “These will not be installed”, and <code>god</code> is not installed.</p>
+<p>If R offers to build duckdb from its source, answer no. R asks this on Windows and on a Mac in the days after a new DuckDB, when only its source is there. With no, you get the version before it, ready-built.</p>
+<p>And this installs it on Linux:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>linux <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://packagemanager.posit.co/cran/latest/bin/linux/"</span>,</span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"manylinux_2_28-"</span>, R.version<span class="sc">$</span>arch, <span class="st">"/"</span>, <span class="fu">getRversion</span>()[<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])</span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"god"</span>,</span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">repos =</span> <span class="fu">c</span>(<span class="st">"https://psychometrician.r-universe.dev"</span>, linux))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first address is R-universe, which has <code>god</code>. The second has the two packages that <code>god</code> uses, ready-built for each system. On Linux its address says which processor and which R you have, so the first command asks R for them. The two packages are:</p>
+<ul>
+<li><strong>duckdb</strong> does the heavy work. <code>god</code> needs version 2.0 or newer.</li>
+<li><strong>DBI</strong> is what R uses to talk to a database, and DuckDB is one.</li>
+</ul>
+<p>You load only <code>god</code>, with <code>library(god)</code>. It uses the other two by itself.</p>
+<p>CRAN has both packages too. But CRAN has no ready-built packages for Linux, so your computer would build DuckDB, and that takes a long time. For an R older than about two years, CRAN has only an older DuckDB, which <code>god</code> cannot use. The ready-built packages for Linux need a Linux from 2019 or later.</p>
+<p>On Windows and on a Mac, <code>god</code> itself is ready-built for R 4.5 and newer. On Linux, and with an older R, your computer builds <code>god</code>. It downloads <code>god</code>’s engine, checks that it is the right file, and compiles a small piece of C. This takes a few seconds and needs a C compiler:</p>
+<ul>
+<li>On Windows, install <a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>. Each version of R has its own, and the page says which.</li>
+<li>On a Mac, run <code>xcode-select --install</code> in a terminal, and wait until it is finished.</li>
+<li>On Debian or Ubuntu, run <code>sudo apt install build-essential</code> in a terminal.</li>
+</ul>
+<p>If the engine cannot be downloaded, <code>god</code> builds it, and that needs <a href="https://rustup.rs/">Rust</a> 1.75 or newer. If you have no Rust, the install stops and says what to do.</p>
+<p>Homebrew’s R builds every package, DuckDB too. With R from <a href="https://cran.r-project.org/bin/macosx/">CRAN</a> you do not have to wait for that.</p>
+<p>If you install <code>god</code> from a file on your computer, install duckdb and DBI first, from the second address. R brings no other packages when it installs a file.</p>
+<p>On some computers with Windows 11, <code>library(god)</code> stops with “An Application Control policy has blocked this file”. The package is not broken. Windows has a protection called Smart App Control, and it blocks a file that Microsoft does not know and that nobody has signed. R packages are not signed as a rule, so it can block others too, such as jsonlite. To see if it is on, open Windows Security and choose “App &amp; browser control”. Windows has no way to let one package through. <a href="https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003">Microsoft’s page about Smart App Control</a> says what it protects you from, and how to turn it on and off.</p>
+<p><code>library(god)</code> attaches the verbs, and <code>packageVersion</code> says which <code>god</code> you have:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"god"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] '0.3.0'</code></pre>
+</div>
+</div>
+<p>The Python and Julia packages report the same number. The release process checks that the numbers agree.</p>
+<p>Nothing in this chapter is the grammar. The pipe, the bare name, <code>TRUE</code>, <code>NA</code>, <code>ifelse</code> and the packages you attach all belong to R. The verbs read R’s spellings into the grammar’s words, or refuse them and name the word to write. What reaches the engine is the text form. The chapters on Python and Julia show their spellings giving the same text.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psychometrician\.github\.io\/god-book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../languages/three-spellings.html" class="pagination-link" aria-label="One sentence, four spellings">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">61</span>&nbsp; <span class="chapter-title">One sentence, four spellings</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../languages/python.html" class="pagination-link" aria-label="Writing it in Python">
+        <span class="nav-page-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Writing it in Python</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="licence">Prose licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</span> <span class="licence">Code samples licensed <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</span></p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://hits.sh/psychometrician.github.io/god-book/"><img src="https://hits.sh/psychometrician.github.io/god-book.svg?style=flat-square&amp;label=readers&amp;color=b9cfe2&amp;labelColor=333c45" class="img-fluid" alt="Page views of this book, counted by hits.sh"></a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/psychometrician/god/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/gogdeveloper" target="_blank">
+      <i class="bi bi-twitter-x" role="img" aria-label="psychometrician on X">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/gogdeveloper.bsky.social" target="_blank">
+      <i class="bi bi-bluesky" role="img" aria-label="psychometrician on Bluesky">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/psychometrician" target="_blank">
+      <i class="bi bi-github" role="img" aria-label="psychometrician on GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://psychometrician.github.io/" target="_blank">
+      <i class="bi bi-journal-text" role="img" aria-label="psychometrician, the blog">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
